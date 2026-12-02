@@ -349,3 +349,6 @@ industrial_anomaly_detection/
 │   └── predictions/
 └── .venv/   (optional local environment)
 ```
+
+## 21.DATASET
+https://www.mvtec.com/research-teaching/datasets/mvtec-ad/downloads
