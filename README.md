@@ -160,6 +160,21 @@ The project runs the following experiments:
 
 This yields 12 category-model evaluation combinations. The table is saved to CSV and used to identify the best-performing model based on actual measured results.
 
+### Category-aware specialist selection
+
+The demo routes each product category to one specialist architecture using `fusion_model.py`:
+
+| Category | Selected model | ROC-AUC in the current comparison CSV |
+|---|---|---:|
+| Bottle | AE-CNN | 0.794 |
+| Cable | VAE-CNN | 0.675 |
+| Capsule | VAE-CNN | 0.610 |
+| Hazelnut | AE-CNN | 0.674 |
+
+This is category-aware model selection, not a weighted ensemble of model outputs. The displayed values and initial selections reflect the currently saved comparison results; because those metrics were computed on test data, treat the selections as provisional and do not use them to claim unbiased test performance. For a final experiment, compare architectures on a separate labeled validation set, update `BEST_MODEL_BY_CATEGORY`, and reserve the test set for one final evaluation.
+
+The Streamlit demo uses the selected specialist and computes its anomaly threshold from the deterministic normal-image validation split (the same split strategy and seed used during training) at the chosen percentile. Ensure the corresponding `{category}_{model}.keras` checkpoint exists under `outputs/models/`.
+
 ## 13. Installation instructions
 
 ### Step 1: Create the project directory
